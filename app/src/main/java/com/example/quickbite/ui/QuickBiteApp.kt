@@ -1,0 +1,30 @@
+package com.example.quickbite.ui
+
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.quickbite.ui.menu.MenuScreen
+import com.example.quickbite.ui.viewModel.cart.CartViewModel
+
+@Composable
+fun QuickBiteApp(
+    cartViewModel: CartViewModel = viewModel()
+) {
+    val uiState by cartViewModel.uiState.collectAsStateWithLifecycle()
+    Scaffold(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        MenuScreen(
+            items = uiState.menuItems,
+            quantities = uiState.quantities,
+            onAddItem = cartViewModel::addItem,
+            onRemoveItem = cartViewModel::removeItem,
+            modifier = Modifier.padding(it)
+        )
+    }
+}

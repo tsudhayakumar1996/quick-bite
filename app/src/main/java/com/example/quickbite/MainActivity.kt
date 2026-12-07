@@ -4,12 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.ui.Modifier
-import com.example.quickbite.data.MenuDataSource
-import com.example.quickbite.ui.menu.MenuScreen
+import com.example.quickbite.ui.QuickBiteApp
 import com.example.quickbite.ui.theme.QuickBiteTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,15 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             QuickBiteTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MenuScreen(
-                        items = MenuDataSource.items,
-                        quantities = emptyMap(),
-                        onAddItem = {},
-                        onRemoveItem = {},
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                QuickBiteApp()
             }
         }
     }

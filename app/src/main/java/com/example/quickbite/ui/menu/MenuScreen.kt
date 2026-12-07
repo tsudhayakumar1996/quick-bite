@@ -73,6 +73,7 @@ fun MenuItemCard(
     onAdd: () -> Unit,
     onRemove: () -> Unit,
 ) {
+    val name = stringResource(item.name)
     MenuCard {
         HStack(
             Modifier.padding(Dimen.paddingMedium)
@@ -81,12 +82,12 @@ fun MenuItemCard(
             VStack(
                 Modifier.weight(1f)
             ) {
-                ItemTitle(stringResource(item.name))
+                ItemTitle(name)
                 ItemDescription(stringResource(item.description))
                 HStack {
                     PriceText(item.price)
                     Spacer(Modifier.weight(1f))
-                    QuantityStepper(stringResource(item.name), quantity, onAdd, onRemove)
+                    QuantityStepper(name, quantity, onAdd, onRemove)
                 }
             }
         }
