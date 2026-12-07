@@ -1,10 +1,7 @@
 package com.example.quickbite.ui
 
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,11 +23,7 @@ fun QuickBiteApp(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {
             if (uiState.itemCount > 0) {
-                BottomAppBar(
-                    windowInsets = WindowInsets.navigationBars
-                ) {
-                    CartBottomBar(itemCount = uiState.itemCount, subtotal = uiState.subtotal)
-                }
+                CartBottomBar(itemCount = uiState.itemCount, subtotal = uiState.subtotal)
             }
         }
     ) { innerPadding ->
