@@ -18,13 +18,13 @@ fun QuickBiteApp(
     val uiState by cartViewModel.uiState.collectAsStateWithLifecycle()
     Scaffold(
         modifier = Modifier.fillMaxSize()
-    ) {
+    ) { innerPadding ->
         MenuScreen(
             items = uiState.menuItems,
             quantities = uiState.quantities,
             onAddItem = cartViewModel::addItem,
             onRemoveItem = cartViewModel::removeItem,
-            modifier = Modifier.padding(it)
+            modifier = Modifier.padding(innerPadding)
         )
     }
 }

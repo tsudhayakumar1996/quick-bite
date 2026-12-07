@@ -7,16 +7,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-class CartViewModel: ViewModel() {
+class CartViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(CartUIState(menuItems = MenuDataSource.items))
     val uiState: StateFlow<CartUIState> = _uiState.asStateFlow()
 
-    fun addItem (itemId: Int) {
-        _uiState.update {
-            state ->
-                val current = state.quantities[itemId] ?: 0
-                val newQuantities = itemId to current + 1
-                state.copy(quantities = state.quantities + newQuantities)
+    fun addItem(itemId: Int) {
+        _uiState.update { state ->
+            val current = state.quantities[itemId] ?: 0
+            val updatedEntry = itemId to (current + 1)
+            state.copy(quantities = state.quantities + updatedEntry)
         }
     }
 
