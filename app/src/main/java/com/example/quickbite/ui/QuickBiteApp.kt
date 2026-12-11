@@ -47,8 +47,14 @@ fun QuickBiteApp(
                     itemCount = uiState.itemCount,
                     subtotal = uiState.subtotal,
                     onViewCartClicked = {
-                        navController.navigate(QuickBiteScreen.Cart.name)
-                    })
+                        navController.navigate(
+                            QuickBiteScreen.Cart.name
+                        )
+                        { launchSingleTop = true }
+                    },
+                    currentScreen
+                )
+
             }
         }
     ) { innerPadding ->

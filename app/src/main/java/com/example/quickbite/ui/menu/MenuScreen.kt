@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
+//import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -23,13 +23,13 @@ import com.example.quickbite.ui.layout.HStack
 import com.example.quickbite.ui.layout.VStack
 import com.example.quickbite.ui.theme.Dimen
 import com.example.quickbite.ui.theme.QuickBiteTheme
-import com.example.quickbite.ui.typography.BrandTitle
+//import com.example.quickbite.ui.typography.BrandTitle
 import com.example.quickbite.ui.typography.ItemDescription
 import com.example.quickbite.ui.typography.ItemTitle
 import com.example.quickbite.ui.typography.PriceText
 import com.example.quickbite.ui.typography.QuantityText
 import com.example.quickbite.ui.typography.SectionTitle
-import com.example.quickbite.ui.typography.Tagline
+//import com.example.quickbite.ui.typography.Tagline
 
 @Composable
 fun MenuScreen(
@@ -59,9 +59,9 @@ fun MenuScreen(
 @Composable
 private fun MenuHeader() {
     Column {
-        BrandTitle(stringResource(R.string.app_name))
-        Tagline(stringResource(R.string.app_tagline))
-        Spacer(Modifier.height(Dimen.paddingMedium))
+//        BrandTitle(stringResource(R.string.app_name))
+//        Tagline(stringResource(R.string.app_tagline))
+//        Spacer(Modifier.height(Dimen.paddingMedium))
         SectionTitle(stringResource(R.string.menu_title))
     }
 }
