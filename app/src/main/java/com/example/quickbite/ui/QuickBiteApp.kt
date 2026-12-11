@@ -31,6 +31,7 @@ fun QuickBiteApp(
     val currentScreen = QuickBiteScreen.valueOf(
         backStackEntry?.destination?.route ?: QuickBiteScreen.Menu.name
     )
+    val showViewCart = currentScreen == QuickBiteScreen.Menu
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -52,7 +53,7 @@ fun QuickBiteApp(
                         )
                         { launchSingleTop = true }
                     },
-                    currentScreen
+                    showViewCart = showViewCart
                 )
 
             }
