@@ -8,31 +8,70 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.quickbite.ui.cart.CartScreen
 import com.example.quickbite.ui.components.CartBottomBar
 import com.example.quickbite.ui.menu.MenuScreen
+import com.example.quickbite.ui.navigation.QuickBiteScreen
+import com.example.quickbite.ui.navigation.QuickBiteTopBar
 import com.example.quickbite.ui.viewModel.cart.CartViewModel
 
 @Composable
 fun QuickBiteApp(
-    cartViewModel: CartViewModel = viewModel()
+    cartViewModel: CartViewModel = viewModel(),
+    navController: NavHostController = rememberNavController()
 ) {
     // view model
     val uiState by cartViewModel.uiState.collectAsStateWithLifecycle()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentScreen = QuickBiteScreen.valueOf(
+        backStackEntry?.destination?.route ?: QuickBiteScreen.Menu.name
+    )
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
+        topBar = {
+            QuickBiteTopBar(
+                currentScreen = currentScreen,
+                canNavigateBack = navController.previousBackStackEntry != null,
+                navigateUp = { navController.navigateUp() }
+            )
+        },
         bottomBar = {
             if (uiState.itemCount > 0) {
-                CartBottomBar(itemCount = uiState.itemCount, subtotal = uiState.subtotal)
+                CartBottomBar(
+                    itemCount = uiState.itemCount,
+                    subtotal = uiState.subtotal,
+                    onViewCartClicked = {
+                        navController.navigate(QuickBiteScreen.Cart.name)
+                    })
             }
         }
     ) { innerPadding ->
-        MenuScreen(
-            items = uiState.menuItems,
-            quantities = uiState.quantities,
-            onAddItem = cartViewModel::addItem,
-            onRemoveItem = cartViewModel::removeItem,
+        NavHost(
+            navController = navController,
+            startDestination = QuickBiteScreen.Menu.name,
             modifier = Modifier.padding(innerPadding)
-        )
+        ) {
+            composable(route = QuickBiteScreen.Menu.name) {
+                MenuScreen(
+                    items = uiState.menuItems,
+                    quantities = uiState.quantities,
+                    onAddItem = cartViewModel::addItem,
+                    onRemoveItem = cartViewModel::removeItem
+                )
+            }
+            composable(route = QuickBiteScreen.Cart.name) {
+                CartScreen(
+                    items = uiState.menuItems,
+                    quantities = uiState.quantities,
+                    subtotal = uiState.subtotal
+                )
+            }
+        }
     }
 }

@@ -54,4 +54,7 @@
     <string name="order_placed">Order placed! It\'s on its way 🚀</string>
     <string name="order_failed">Couldn\'t place the order. Please try again.</string>
     <string name="retry">Retry</string>
+
+    <!-- navigation arrow -->
+    <string name="back_button">Back</string>
 </resources>
