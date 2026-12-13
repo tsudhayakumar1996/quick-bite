@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -16,6 +17,8 @@ import androidx.navigation.compose.rememberNavController
 import com.example.quickbite.ui.cart.CartScreen
 import com.example.quickbite.ui.components.CartBottomBar
 import com.example.quickbite.ui.menu.MenuScreen
+import com.example.quickbite.ui.navigation.CartRoute
+import com.example.quickbite.ui.navigation.MenuRoute
 import com.example.quickbite.ui.navigation.QuickBiteScreen
 import com.example.quickbite.ui.navigation.QuickBiteTopBar
 import com.example.quickbite.ui.viewModel.cart.CartViewModel
@@ -28,9 +31,12 @@ fun QuickBiteApp(
     // view model
     val uiState by cartViewModel.uiState.collectAsStateWithLifecycle()
     val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentScreen = QuickBiteScreen.valueOf(
-        backStackEntry?.destination?.route ?: QuickBiteScreen.Menu.name
-    )
+    val destination = backStackEntry?.destination
+
+    val currentScreen = when {
+        destination?.hasRoute<CartRoute>() == true -> QuickBiteScreen.Cart
+        else -> QuickBiteScreen.Menu
+    }
     val showViewCart = currentScreen == QuickBiteScreen.Menu
 
     Scaffold(
@@ -61,10 +67,10 @@ fun QuickBiteApp(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = QuickBiteScreen.Menu.name,
+            startDestination = MenuRoute,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(route = QuickBiteScreen.Menu.name) {
+            composable<MenuRoute> {
                 MenuScreen(
                     items = uiState.menuItems,
                     quantities = uiState.quantities,
@@ -72,7 +78,7 @@ fun QuickBiteApp(
                     onRemoveItem = cartViewModel::removeItem
                 )
             }
-            composable(route = QuickBiteScreen.Cart.name) {
+            composable<CartRoute> {
                 CartScreen(
                     items = uiState.menuItems,
                     quantities = uiState.quantities,

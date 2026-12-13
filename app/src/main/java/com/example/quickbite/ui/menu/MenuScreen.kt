@@ -67,6 +67,7 @@ fun MenuItemCard(
     onAdd: () -> Unit,
     onRemove: () -> Unit,
 ) {
+    // val
     val name = stringResource(item.name)
     MenuCard {
         HStack(
