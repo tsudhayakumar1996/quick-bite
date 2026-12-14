@@ -25,11 +25,13 @@ import com.example.quickbite.ui.viewModel.cart.CartViewModel
 
 @Composable
 fun QuickBiteApp(
-    cartViewModel: CartViewModel = viewModel(),
-    navController: NavHostController = rememberNavController()
+    cartViewModel: CartViewModel = viewModel()
 ) {
     // view model
     val uiState by cartViewModel.uiState.collectAsStateWithLifecycle()
+
+    // val
+    val navController: NavHostController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val destination = backStackEntry?.destination
 
@@ -54,9 +56,7 @@ fun QuickBiteApp(
                     itemCount = uiState.itemCount,
                     subtotal = uiState.subtotal,
                     onViewCartClicked = {
-                        navController.navigate(
-                            QuickBiteScreen.Cart.name
-                        )
+                        navController.navigate(CartRoute)
                         { launchSingleTop = true }
                     },
                     showViewCart = showViewCart
