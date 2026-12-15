@@ -15,12 +15,13 @@ import com.example.quickbite.ui.theme.Dimen
 fun HStack(
     modifier: Modifier = Modifier,
     spacing: Dp = Dimen.paddingMedium,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     verticalAlignment: Alignment.Vertical = Alignment.CenterVertically,
     content: @Composable RowScope.() -> Unit
 ) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(spacing),
+        horizontalArrangement = Arrangement.spacedBy(spacing, horizontalAlignment),
         verticalAlignment = verticalAlignment,
         content = content
     )

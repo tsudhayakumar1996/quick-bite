@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">QuickBite</string>
     <string name="app_tagline">Fresh food, fast. Order in a bite.</string>
+    <string name="item_details">Item Details</string>
 
     <!-- Menu items -->
     <string name="item_burger_name">Classic Cheese Burger</string>

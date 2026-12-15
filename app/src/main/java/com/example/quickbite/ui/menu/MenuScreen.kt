@@ -14,9 +14,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.quickbite.R
 import com.example.quickbite.data.MenuDataSource
 import com.example.quickbite.model.MenuItem
-import com.example.quickbite.ui.button.SecondaryButton
-import com.example.quickbite.ui.button.StepperButton
 import com.example.quickbite.ui.card.MenuCard
+import com.example.quickbite.ui.components.QuantityStepper
 import com.example.quickbite.ui.images.CardImage
 import com.example.quickbite.ui.layout.HStack
 import com.example.quickbite.ui.layout.VStack
@@ -25,7 +24,6 @@ import com.example.quickbite.ui.theme.QuickBiteTheme
 import com.example.quickbite.ui.typography.ItemDescription
 import com.example.quickbite.ui.typography.ItemTitle
 import com.example.quickbite.ui.typography.PriceText
-import com.example.quickbite.ui.typography.QuantityText
 import com.example.quickbite.ui.typography.SectionTitle
 
 @Composable
@@ -34,6 +32,7 @@ fun MenuScreen(
     quantities: Map<Int, Int>,
     onAddItem: (Int) -> Unit,
     onRemoveItem: (Int) -> Unit,
+    onItemClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -47,8 +46,8 @@ fun MenuScreen(
                 item = item,
                 quantity = quantities[item.id] ?: 0,
                 onAdd = { onAddItem(item.id) },
-                onRemove = { onRemoveItem(item.id) }
-            )
+                onRemove = { onRemoveItem(item.id) },
+                onItemClick = { onItemClick(item.id) })
         }
     }
 }
@@ -62,14 +61,13 @@ private fun MenuHeader() {
 
 @Composable
 fun MenuItemCard(
-    item: MenuItem,
-    quantity: Int,
-    onAdd: () -> Unit,
-    onRemove: () -> Unit,
+    item: MenuItem, quantity: Int, onAdd: () -> Unit, onRemove: () -> Unit, onItemClick: () -> Unit
 ) {
     // val
     val name = stringResource(item.name)
-    MenuCard {
+    MenuCard(
+        onClick = onItemClick
+    ) {
         HStack(
             Modifier.padding(Dimen.paddingMedium)
         ) {
@@ -89,33 +87,6 @@ fun MenuItemCard(
     }
 }
 
-@Composable
-private fun QuantityStepper(
-    itemName: String,
-    quantity: Int,
-    onAdd: () -> Unit,
-    onRemove: () -> Unit
-) {
-    if (quantity == 0) {
-        SecondaryButton(text = stringResource(R.string.add), onClick = onAdd)
-    } else {
-        HStack(spacing = Dimen.paddingMedium) {
-            StepperButton(
-                symbol = "−",
-                contentDescription = stringResource(R.string.remove_item, itemName),
-                onClick = onRemove,
-                outlined = true
-            )
-            QuantityText(quantity)
-            StepperButton(
-                symbol = "+",
-                contentDescription = stringResource(R.string.add_item, itemName),
-                onClick = onAdd
-            )
-        }
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
 private fun MenuScreenPreview() {
@@ -124,7 +95,7 @@ private fun MenuScreenPreview() {
             items = MenuDataSource.items,
             quantities = mapOf(1 to 2, 3 to 1),   // fake cart, just for the preview
             onAddItem = {},
-            onRemoveItem = {}
-        )
+            onRemoveItem = {},
+            onItemClick = {})
     }
 }

@@ -9,4 +9,5 @@ object Dimen {
     val cornerMedium = 8.dp
     val cornerLarge = 16.dp
     val imageMedium = 88.dp
+    val imageLarge = 180.dp
 }
