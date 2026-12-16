@@ -16,12 +16,13 @@ import com.example.quickbite.ui.images.ItemsDetailsImage
 import com.example.quickbite.ui.layout.HStack
 import com.example.quickbite.ui.layout.VStack
 import com.example.quickbite.ui.theme.Dimen
+import com.example.quickbite.ui.theme.QuickBiteTheme
 import com.example.quickbite.ui.typography.ItemDescription
 import com.example.quickbite.ui.typography.ItemTitle
 import com.example.quickbite.ui.typography.PriceText
 
 @Composable
-fun ItemDetailsScreen(
+fun ItemDetailScreen(
     item: MenuItem,
     onAddItem: (Int) -> Unit,
     onRemoveItem: (Int) -> Unit,
@@ -63,10 +64,12 @@ fun ItemDetailsScreen(
 
 @Preview
 @Composable
-fun ItemDetailsScreenPreview() {
-    ItemDetailsScreen(
-        item = MenuDataSource.items[1],
-        onRemoveItem = {},
-        onAddItem = {}, quantity = 0
-    )
+fun ItemDetailScreenPreview() {
+    QuickBiteTheme {
+        ItemDetailScreen(
+            item = MenuDataSource.items[1],
+            onRemoveItem = {},
+            onAddItem = {}, quantity = 0
+        )
+    }
 }

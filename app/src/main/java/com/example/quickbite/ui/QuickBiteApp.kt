@@ -17,7 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.quickbite.ui.cart.CartScreen
 import com.example.quickbite.ui.components.CartBottomBar
-import com.example.quickbite.ui.item.ItemDetailsScreen
+import com.example.quickbite.ui.item.ItemDetailScreen
 import com.example.quickbite.ui.menu.MenuScreen
 import com.example.quickbite.ui.navigation.CartRoute
 import com.example.quickbite.ui.navigation.ItemDetailRoute
@@ -99,7 +99,7 @@ fun QuickBiteApp(
                 val item = uiState.menuItems.first { it.id == itemId }
                 val quantity = uiState.quantities[itemId] ?: 0
 
-                ItemDetailsScreen(
+                ItemDetailScreen(
                     item = item,
                     onAddItem = cartViewModel::addItem,
                     onRemoveItem = cartViewModel::removeItem,

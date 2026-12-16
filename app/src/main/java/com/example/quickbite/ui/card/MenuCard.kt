@@ -7,6 +7,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 
 @Composable
 fun MenuCard(
@@ -17,9 +18,10 @@ fun MenuCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
+            .clip(shape = MaterialTheme.shapes.large)
             .then(
-                if (onClick != null) modifier.clickable(onClick = onClick)
-                else modifier
+                if (onClick != null) Modifier.clickable(onClick = onClick)
+                else Modifier
             ),
         shape = MaterialTheme.shapes.large,
     ) {
