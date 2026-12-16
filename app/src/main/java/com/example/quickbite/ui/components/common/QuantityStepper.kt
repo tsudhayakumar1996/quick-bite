@@ -1,13 +1,13 @@
-package com.example.quickbite.ui.components
+package com.example.quickbite.ui.components.common
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.example.quickbite.R
-import com.example.quickbite.ui.button.SecondaryButton
-import com.example.quickbite.ui.button.StepperButton
-import com.example.quickbite.ui.layout.HStack
+import com.example.quickbite.ui.components.button.SecondaryButton
+import com.example.quickbite.ui.components.button.StepperButton
+import com.example.quickbite.ui.components.layout.HStack
 import com.example.quickbite.ui.theme.Dimen
-import com.example.quickbite.ui.typography.QuantityText
+import com.example.quickbite.ui.components.typography.QuantityText
 
 @Composable
 fun QuantityStepper(

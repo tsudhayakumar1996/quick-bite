@@ -1,4 +1,4 @@
-package com.example.quickbite.ui.images
+package com.example.quickbite.ui.components.images
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
@@ -9,10 +9,10 @@ import androidx.compose.ui.res.painterResource
 import com.example.quickbite.ui.theme.Dimen
 
 @Composable
-fun CardImage(@DrawableRes image: Int) {
+fun ItemsDetailsImage(@DrawableRes image: Int) {
     Image(
         painter = painterResource(image),
-        contentDescription = null,   // decorative: the name is right beside it
-        modifier = Modifier.size(Dimen.imageMedium)
+        contentDescription = null,
+        modifier = Modifier.size(Dimen.imageLarge)
     )
 }

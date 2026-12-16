@@ -1,4 +1,4 @@
-package com.example.quickbite.ui.navigation
+package com.example.quickbite.ui.components.common
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.quickbite.R
+import com.example.quickbite.ui.navigation.QuickBiteScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

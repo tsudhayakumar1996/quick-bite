@@ -1,0 +1,32 @@
+package com.example.quickbite.ui.navigation
+
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
+import com.example.quickbite.ui.screens.cart.CartScreen
+import com.example.quickbite.ui.viewModel.cart.CartViewModel
+import kotlinx.serialization.Serializable
+
+@Serializable
+object CartRoute
+
+fun NavGraphBuilder.cartNavigation(cartViewModel: CartViewModel) {
+    composable<CartRoute> {
+        val uiState by cartViewModel.uiState.collectAsStateWithLifecycle()
+        CartScreen(
+            items = uiState.menuItems,
+            quantities = uiState.quantities,
+            subtotal = uiState.subtotal
+        )
+    }
+}
+
+fun NavController.navigateToCartRoute(itemId: Int) {
+    navigate(CartRoute)
+}
+
+fun NavDestination.isCart(): Boolean = hasRoute<CartRoute>()

@@ -1,4 +1,4 @@
-package com.example.quickbite.ui.typography
+package com.example.quickbite.ui.components.typography
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text

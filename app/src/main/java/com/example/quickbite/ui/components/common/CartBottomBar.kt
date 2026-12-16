@@ -1,4 +1,4 @@
-package com.example.quickbite.ui.components
+package com.example.quickbite.ui.components.common
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -12,11 +12,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.example.quickbite.R
-import com.example.quickbite.ui.button.PrimaryButton
-import com.example.quickbite.ui.layout.HStack
+import com.example.quickbite.ui.components.button.PrimaryButton
+import com.example.quickbite.ui.components.layout.HStack
 import com.example.quickbite.ui.theme.Dimen
-import com.example.quickbite.ui.typography.BodyText
-import com.example.quickbite.ui.typography.PriceText
+import com.example.quickbite.ui.components.typography.BodyText
+import com.example.quickbite.ui.components.typography.PriceText
 
 @Composable
 fun CartBottomBar(

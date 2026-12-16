@@ -1,4 +1,4 @@
-package com.example.quickbite.ui.menu
+package com.example.quickbite.ui.screens.menu
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,17 +14,17 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.quickbite.R
 import com.example.quickbite.data.MenuDataSource
 import com.example.quickbite.model.MenuItem
-import com.example.quickbite.ui.card.MenuCard
-import com.example.quickbite.ui.components.QuantityStepper
-import com.example.quickbite.ui.images.CardImage
-import com.example.quickbite.ui.layout.HStack
-import com.example.quickbite.ui.layout.VStack
+import com.example.quickbite.ui.components.card.MenuCard
+import com.example.quickbite.ui.components.common.QuantityStepper
+import com.example.quickbite.ui.components.images.CardImage
+import com.example.quickbite.ui.components.layout.HStack
+import com.example.quickbite.ui.components.layout.VStack
 import com.example.quickbite.ui.theme.Dimen
 import com.example.quickbite.ui.theme.QuickBiteTheme
-import com.example.quickbite.ui.typography.ItemDescription
-import com.example.quickbite.ui.typography.ItemTitle
-import com.example.quickbite.ui.typography.PriceText
-import com.example.quickbite.ui.typography.SectionTitle
+import com.example.quickbite.ui.components.typography.ItemDescription
+import com.example.quickbite.ui.components.typography.ItemTitle
+import com.example.quickbite.ui.components.typography.PriceText
+import com.example.quickbite.ui.components.typography.SectionTitle
 
 @Composable
 fun MenuScreen(

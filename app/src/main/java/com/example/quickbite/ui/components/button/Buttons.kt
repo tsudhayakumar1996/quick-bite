@@ -1,4 +1,4 @@
-package com.example.quickbite.ui.button
+package com.example.quickbite.ui.components.button
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.example.quickbite.ui.typography.ButtonLabel
+import com.example.quickbite.ui.components.typography.ButtonLabel
 
 @Composable
 fun PrimaryButton(

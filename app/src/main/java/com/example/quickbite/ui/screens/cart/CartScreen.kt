@@ -1,4 +1,4 @@
-package com.example.quickbite.ui.cart
+package com.example.quickbite.ui.screens.cart
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,15 +13,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.quickbite.R
 import com.example.quickbite.data.MenuDataSource
 import com.example.quickbite.model.MenuItem
-import com.example.quickbite.ui.card.MenuCard
-import com.example.quickbite.ui.layout.HStack
+import com.example.quickbite.ui.components.card.MenuCard
+import com.example.quickbite.ui.components.layout.HStack
 import com.example.quickbite.ui.theme.Dimen
 import com.example.quickbite.ui.theme.QuickBiteTheme
-import com.example.quickbite.ui.typography.BodyText
-import com.example.quickbite.ui.typography.ItemTitle
-import com.example.quickbite.ui.typography.PriceText
-import com.example.quickbite.ui.typography.QuantityText
-import com.example.quickbite.ui.typography.SectionTitle
+import com.example.quickbite.ui.components.typography.BodyText
+import com.example.quickbite.ui.components.typography.ItemTitle
+import com.example.quickbite.ui.components.typography.PriceText
+import com.example.quickbite.ui.components.typography.QuantityText
+import com.example.quickbite.ui.components.typography.SectionTitle
 
 @Composable
 fun CartScreen(

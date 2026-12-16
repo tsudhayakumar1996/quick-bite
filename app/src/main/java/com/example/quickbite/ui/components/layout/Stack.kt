@@ -1,4 +1,4 @@
-package com.example.quickbite.ui.layout
+package com.example.quickbite.ui.components.layout
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
