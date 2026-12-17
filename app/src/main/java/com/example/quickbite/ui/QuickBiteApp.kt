@@ -58,9 +58,7 @@ fun QuickBiteApp(
                 CartBottomBar(
                     itemCount = uiState.itemCount,
                     subtotal = uiState.subtotal,
-                    onViewCartClicked = {
-                        navController.navigateToCartRoute()
-                    },
+                    onViewCartClicked = navController::navigateToCartRoute,
                     showViewCart = showViewCart
                 )
 
