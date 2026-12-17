@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.example.quickbite.R
 import com.example.quickbite.data.MenuDataSource
 import com.example.quickbite.model.MenuItem
@@ -32,7 +31,7 @@ fun CartScreen(
     quantities: Map<Int, Int>,
     subtotal: Int,
     modifier: Modifier = Modifier,
-    placeOrderHandler: () -> Unit
+    onPlaceOrder: () -> Unit
 ) {
     val cartItems = items.filter { quantities.containsKey(it.id) }
 
@@ -49,7 +48,16 @@ fun CartScreen(
             items(cartItems, key = { it.id }) { item ->
                 CartItemRow(item = item, quantity = quantities[item.id] ?: 0)
             }
-            item { SubtotalRow(subtotal, placeOrderHandler) }
+            item { SubtotalRow(subtotal) }
+            item {
+                HStack {
+                    Spacer(modifier = Modifier.weight(1f))
+                    PrimaryButton(
+                        text = stringResource(R.string.checkout),
+                        onClick = onPlaceOrder
+                    )
+                }
+            }
         }
     }
 }
@@ -66,7 +74,7 @@ private fun CartItemRow(item: MenuItem, quantity: Int) {
 }
 
 @Composable
-private fun SubtotalRow(subtotal: Int, placeOrderHandler: () -> Unit) {
+private fun SubtotalRow(subtotal: Int) {
     HStack(
         Modifier
             .fillMaxWidth()
@@ -75,17 +83,7 @@ private fun SubtotalRow(subtotal: Int, placeOrderHandler: () -> Unit) {
         SectionTitle(stringResource(R.string.subtotal), Modifier.weight(1f))
         PriceText(subtotal)
     }
-    HStack {
-        Spacer(Modifier.weight(1f))
-        PrimaryButton(
-            text = stringResource(R.string.checkout),
-            onClick = { placeOrderHandler() },
-            modifier = Modifier.padding(
-                0.dp,
-                Dimen.paddingSmall
-            )
-        )
-    }
+
 }
 
 @Preview(showBackground = true, name = "Cart with items")
@@ -96,7 +94,7 @@ private fun CartScreenPreview() {
             items = MenuDataSource.items,
             quantities = mapOf(1 to 2, 3 to 1),
             subtotal = 149 * 2 + 249,
-            placeOrderHandler = {})
+            onPlaceOrder = {})
     }
 }
 
@@ -108,6 +106,6 @@ private fun EmptyCartScreenPreview() {
             items = MenuDataSource.items,
             quantities = emptyMap(),
             subtotal = 0,
-            placeOrderHandler = {})
+            onPlaceOrder = {})
     }
 }

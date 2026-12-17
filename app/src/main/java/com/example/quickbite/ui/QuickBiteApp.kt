@@ -68,9 +68,8 @@ fun QuickBiteApp(
             menuNavigation(cartViewModel, onItemClick = navController::navigateToItemDetail)
             cartNavigation(
                 cartViewModel,
-                placeOrderHandler = {
+                onPlaceOrder = {
                     navController.popBackStack(MenuRoute, inclusive = false)
-                    cartViewModel.clearCart()
                 })
             itemDetailNavigation(cartViewModel)
         }
