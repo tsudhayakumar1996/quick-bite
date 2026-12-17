@@ -25,8 +25,8 @@ fun NavGraphBuilder.cartNavigation(cartViewModel: CartViewModel) {
     }
 }
 
-fun NavController.navigateToCartRoute(itemId: Int) {
-    navigate(CartRoute)
+fun NavController.navigateToCartRoute() {
+    navigate(CartRoute) { launchSingleTop = true }
 }
 
 fun NavDestination.isCart(): Boolean = hasRoute<CartRoute>()

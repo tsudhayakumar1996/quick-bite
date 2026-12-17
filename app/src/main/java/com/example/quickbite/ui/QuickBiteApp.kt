@@ -14,7 +14,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.quickbite.ui.components.common.CartBottomBar
 import com.example.quickbite.ui.components.common.QuickBiteTopBar
-import com.example.quickbite.ui.navigation.CartRoute
 import com.example.quickbite.ui.navigation.MenuRoute
 import com.example.quickbite.ui.navigation.QuickBiteScreen
 import com.example.quickbite.ui.navigation.cartNavigation
@@ -22,6 +21,7 @@ import com.example.quickbite.ui.navigation.isCart
 import com.example.quickbite.ui.navigation.isItemDetail
 import com.example.quickbite.ui.navigation.itemDetailNavigation
 import com.example.quickbite.ui.navigation.menuNavigation
+import com.example.quickbite.ui.navigation.navigateToCartRoute
 import com.example.quickbite.ui.navigation.navigateToItemDetail
 import com.example.quickbite.ui.viewModel.cart.CartViewModel
 
@@ -59,7 +59,7 @@ fun QuickBiteApp(
                     itemCount = uiState.itemCount,
                     subtotal = uiState.subtotal,
                     onViewCartClicked = {
-                        navController.navigate(CartRoute) { launchSingleTop = true }
+                        navController.navigateToCartRoute()
                     },
                     showViewCart = showViewCart
                 )

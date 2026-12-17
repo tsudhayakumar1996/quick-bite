@@ -25,9 +25,8 @@ fun NavGraphBuilder.menuNavigation(cartViewModel: CartViewModel, onItemClick: (I
             quantities = uiState.quantities,
             onAddItem = cartViewModel::addItem,
             onRemoveItem = cartViewModel::removeItem,
-            onItemClick = {
-                onItemClick(it)
-            })
+            onItemClick = onItemClick
+        )
     }
 }
 
