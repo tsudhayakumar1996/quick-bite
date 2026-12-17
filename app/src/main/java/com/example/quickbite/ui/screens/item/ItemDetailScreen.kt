@@ -12,7 +12,7 @@ import com.example.quickbite.data.MenuDataSource
 import com.example.quickbite.model.MenuItem
 import com.example.quickbite.ui.components.card.MenuCard
 import com.example.quickbite.ui.components.common.QuantityStepper
-import com.example.quickbite.ui.components.images.ItemsDetailsImage
+import com.example.quickbite.ui.components.images.ItemsDetailImage
 import com.example.quickbite.ui.components.layout.HStack
 import com.example.quickbite.ui.components.layout.VStack
 import com.example.quickbite.ui.theme.Dimen
@@ -45,7 +45,7 @@ fun ItemDetailScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                ItemsDetailsImage(image)
+                ItemsDetailImage(image)
             }
             ItemTitle(name)
             ItemDescription(description)

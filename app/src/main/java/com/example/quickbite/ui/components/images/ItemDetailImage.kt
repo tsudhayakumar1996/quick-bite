@@ -9,7 +9,7 @@ import androidx.compose.ui.res.painterResource
 import com.example.quickbite.ui.theme.Dimen
 
 @Composable
-fun ItemsDetailsImage(@DrawableRes image: Int) {
+fun ItemsDetailImage(@DrawableRes image: Int) {
     Image(
         painter = painterResource(image),
         contentDescription = null,
