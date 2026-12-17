@@ -44,34 +44,34 @@ fun QuickBiteApp(
     }
     val showViewCart = currentScreen != QuickBiteScreen.Cart
 
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        topBar = {
-            QuickBiteTopBar(
-                currentScreen = currentScreen,
-                canNavigateBack = navController.previousBackStackEntry != null,
-                navigateUp = { navController.navigateUp() }
+    Scaffold(modifier = Modifier.fillMaxSize(), topBar = {
+        QuickBiteTopBar(
+            currentScreen = currentScreen,
+            canNavigateBack = navController.previousBackStackEntry != null,
+            navigateUp = { navController.navigateUp() })
+    }, bottomBar = {
+        if (uiState.itemCount > 0) {
+            CartBottomBar(
+                itemCount = uiState.itemCount,
+                subtotal = uiState.subtotal,
+                onViewCartClicked = navController::navigateToCartRoute,
+                showViewCart = showViewCart
             )
-        },
-        bottomBar = {
-            if (uiState.itemCount > 0) {
-                CartBottomBar(
-                    itemCount = uiState.itemCount,
-                    subtotal = uiState.subtotal,
-                    onViewCartClicked = navController::navigateToCartRoute,
-                    showViewCart = showViewCart
-                )
 
-            }
         }
-    ) { innerPadding ->
+    }) { innerPadding ->
         NavHost(
             navController = navController,
             startDestination = MenuRoute,
             modifier = Modifier.padding(innerPadding)
         ) {
             menuNavigation(cartViewModel, onItemClick = navController::navigateToItemDetail)
-            cartNavigation(cartViewModel)
+            cartNavigation(
+                cartViewModel,
+                placeOrderHandler = {
+                    navController.popBackStack(MenuRoute, inclusive = false)
+                    cartViewModel.clearCart()
+                })
             itemDetailNavigation(cartViewModel)
         }
     }

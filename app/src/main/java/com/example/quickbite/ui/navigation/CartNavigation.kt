@@ -14,13 +14,16 @@ import kotlinx.serialization.Serializable
 @Serializable
 private object CartRoute
 
-fun NavGraphBuilder.cartNavigation(cartViewModel: CartViewModel) {
+fun NavGraphBuilder.cartNavigation(cartViewModel: CartViewModel, placeOrderHandler: () -> Unit) {
     composable<CartRoute> {
+        // val
         val uiState by cartViewModel.uiState.collectAsStateWithLifecycle()
+
         CartScreen(
             items = uiState.menuItems,
             quantities = uiState.quantities,
-            subtotal = uiState.subtotal
+            subtotal = uiState.subtotal,
+            placeOrderHandler = placeOrderHandler
         )
     }
 }

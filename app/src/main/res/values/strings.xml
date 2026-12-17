@@ -41,6 +41,7 @@
     <string name="discount">Discount</string>
     <string name="total">Total</string>
     <string name="view_cart">View cart</string>
+    <string name="checkout">Checkout</string>
 
     <!-- Coupon -->
     <string name="coupon_label">Coupon code</string>
