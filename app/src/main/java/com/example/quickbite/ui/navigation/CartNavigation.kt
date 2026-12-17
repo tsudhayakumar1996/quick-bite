@@ -12,7 +12,7 @@ import com.example.quickbite.ui.viewModel.cart.CartViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable
-object CartRoute
+private object CartRoute
 
 fun NavGraphBuilder.cartNavigation(cartViewModel: CartViewModel) {
     composable<CartRoute> {

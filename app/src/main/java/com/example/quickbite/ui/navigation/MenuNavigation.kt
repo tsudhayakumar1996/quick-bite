@@ -12,7 +12,7 @@ import com.example.quickbite.ui.viewModel.cart.CartViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable
-object MenuRoute
+private object MenuRoute
 
 fun NavGraphBuilder.menuNavigation(cartViewModel: CartViewModel, onItemClick: (Int) -> Unit) {
     composable<MenuRoute> {
@@ -30,7 +30,7 @@ fun NavGraphBuilder.menuNavigation(cartViewModel: CartViewModel, onItemClick: (I
     }
 }
 
-fun NavController.navigateToMenu(itemId: Int) {
+fun NavController.navigateToMenu() {
     navigate(MenuRoute)
 }
 
