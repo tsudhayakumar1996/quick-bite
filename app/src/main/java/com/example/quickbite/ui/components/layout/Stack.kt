@@ -31,12 +31,13 @@ fun HStack(
 fun VStack(
     modifier: Modifier = Modifier,
     spacing: Dp = Dimen.paddingSmall,
+    verticalAlignment: Alignment.Vertical = Alignment.Top,
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(spacing),
+        verticalArrangement = Arrangement.spacedBy(spacing, verticalAlignment),
         horizontalAlignment = horizontalAlignment,
         content = content
     )

@@ -23,10 +23,7 @@ fun NavGraphBuilder.cartNavigation(cartViewModel: CartViewModel, onPlaceOrder: (
             items = uiState.menuItems,
             quantities = uiState.quantities,
             subtotal = uiState.subtotal,
-            onPlaceOrder = {
-                onPlaceOrder()
-                cartViewModel.clearCart()
-            }
+            onPlaceOrder = onPlaceOrder
         )
     }
 }

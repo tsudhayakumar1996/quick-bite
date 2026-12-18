@@ -23,6 +23,8 @@ import com.example.quickbite.ui.navigation.itemDetailNavigation
 import com.example.quickbite.ui.navigation.menuNavigation
 import com.example.quickbite.ui.navigation.navigateToCartRoute
 import com.example.quickbite.ui.navigation.navigateToItemDetail
+import com.example.quickbite.ui.navigation.navigateToOrderConfirmed
+import com.example.quickbite.ui.navigation.orderConfirmedNavigation
 import com.example.quickbite.ui.viewModel.cart.CartViewModel
 
 @Composable
@@ -68,10 +70,11 @@ fun QuickBiteApp(
             menuNavigation(cartViewModel, onItemClick = navController::navigateToItemDetail)
             cartNavigation(
                 cartViewModel,
-                onPlaceOrder = {
-                    navController.popBackStack(MenuRoute, inclusive = false)
-                })
+                onPlaceOrder = navController::navigateToOrderConfirmed)
             itemDetailNavigation(cartViewModel)
+            orderConfirmedNavigation(cartViewModel, onBackToMenu = {
+                navController.popBackStack(MenuRoute, inclusive = false)
+            })
         }
     }
 }

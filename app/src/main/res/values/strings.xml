@@ -53,7 +53,10 @@
     <!-- Order -->
     <string name="place_order">Place order</string>
     <string name="placing_order">Placing your order…</string>
-    <string name="order_placed">Order placed! It\'s on its way 🚀</string>
+    <string name="order_placed">Order placed</string>
+    <string name="on_its_way">It\'s on its way 🚀</string>
+    <string name="back_to_menu">Back to menu</string>
+    <string name="order_total">You paid ₹%1$d</string>
     <string name="order_failed">Couldn\'t place the order. Please try again.</string>
     <string name="retry">Retry</string>
 
