@@ -20,7 +20,7 @@ import com.example.quickbite.ui.components.typography.PriceText
 
 @Composable
 fun CartBottomBar(
-    itemCount: Int, subtotal: Int, onViewCartClicked: () -> Unit, showViewCart: Boolean
+    itemCount: Int, subtotal: Int, onViewCartClicked: () -> Unit
 ) {
     BottomAppBar(
         windowInsets = WindowInsets.navigationBars,
@@ -34,11 +34,9 @@ fun CartBottomBar(
             BodyText(pluralStringResource(R.plurals.cart_item_count, itemCount, itemCount))
             PriceText(subtotal)
             Spacer(modifier = Modifier.weight(1f))
-            if (showViewCart) {
-                PrimaryButton(
-                    text = stringResource(R.string.view_cart), onClick = onViewCartClicked
-                )
-            }
+            PrimaryButton(
+                text = stringResource(R.string.view_cart), onClick = onViewCartClicked
+            )
         }
     }
 }

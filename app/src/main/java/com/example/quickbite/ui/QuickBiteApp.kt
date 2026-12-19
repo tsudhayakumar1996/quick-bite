@@ -46,7 +46,9 @@ fun QuickBiteApp(
         destination?.isOrderPlaced() == true -> QuickBiteScreen.OrderPlaced
         else -> QuickBiteScreen.Menu
     }
-    val showViewCart = currentScreen != QuickBiteScreen.Cart
+    val shorViewCartForScreens = listOf(QuickBiteScreen.Menu, QuickBiteScreen.ItemDetails)
+    val showViewCart = shorViewCartForScreens.contains(currentScreen)
+    val showBottomCartBar = uiState.itemCount > 0 && showViewCart
 
     Scaffold(modifier = Modifier.fillMaxSize(), topBar = {
         QuickBiteTopBar(
@@ -54,14 +56,12 @@ fun QuickBiteApp(
             canNavigateBack = navController.previousBackStackEntry != null,
             navigateUp = { navController.navigateUp() })
     }, bottomBar = {
-        if (uiState.itemCount > 0) {
+        if (showBottomCartBar) {
             CartBottomBar(
                 itemCount = uiState.itemCount,
                 subtotal = uiState.subtotal,
-                onViewCartClicked = navController::navigateToCartRoute,
-                showViewCart = showViewCart
+                onViewCartClicked = navController::navigateToCartRoute
             )
-
         }
     }) { innerPadding ->
         NavHost(
