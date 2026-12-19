@@ -19,7 +19,7 @@ import com.example.quickbite.ui.navigation.QuickBiteScreen
 import com.example.quickbite.ui.navigation.cartNavigation
 import com.example.quickbite.ui.navigation.isCart
 import com.example.quickbite.ui.navigation.isItemDetail
-import com.example.quickbite.ui.navigation.isOrderPlaced
+import com.example.quickbite.ui.navigation.isOrderConfirmed
 import com.example.quickbite.ui.navigation.itemDetailNavigation
 import com.example.quickbite.ui.navigation.menuNavigation
 import com.example.quickbite.ui.navigation.navigateToCartRoute
@@ -43,7 +43,7 @@ fun QuickBiteApp(
     val currentScreen = when {
         destination?.isCart() == true -> QuickBiteScreen.Cart
         destination?.isItemDetail() == true -> QuickBiteScreen.ItemDetails
-        destination?.isOrderPlaced() == true -> QuickBiteScreen.OrderPlaced
+        destination?.isOrderConfirmed() == true -> QuickBiteScreen.OrderPlaced
         else -> QuickBiteScreen.Menu
     }
     val shorViewCartForScreens = listOf(QuickBiteScreen.Menu, QuickBiteScreen.ItemDetails)

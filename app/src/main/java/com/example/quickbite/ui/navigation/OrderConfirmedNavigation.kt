@@ -34,4 +34,4 @@ fun NavController.navigateToOrderConfirmed() {
     navigate(OrderConfirmedRoute)
 }
 
-fun NavDestination.isOrderPlaced(): Boolean = hasRoute<OrderConfirmedRoute>()
+fun NavDestination.isOrderConfirmed(): Boolean = hasRoute<OrderConfirmedRoute>()
