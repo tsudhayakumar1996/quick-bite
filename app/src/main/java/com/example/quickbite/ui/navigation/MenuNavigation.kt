@@ -6,6 +6,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.compose.composable
 import com.example.quickbite.ui.screens.menu.MenuScreen
 import com.example.quickbite.ui.viewModel.cart.CartViewModel
@@ -30,8 +31,8 @@ fun NavGraphBuilder.menuNavigation(cartViewModel: CartViewModel, onItemClick: (I
     }
 }
 
-fun NavController.navigateToMenu() {
-    navigate(MenuRoute)
+fun NavController.navigateToMenu(builder: NavOptionsBuilder.() -> Unit = {}) {
+    navigate(MenuRoute, builder)
 }
 
 fun NavDestination.isMenu(): Boolean = hasRoute<MenuRoute>()
