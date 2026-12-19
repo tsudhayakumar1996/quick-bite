@@ -72,14 +72,13 @@ fun QuickBiteApp(
         ) {
             menuNavigation(cartViewModel, onItemClick = navController::navigateToItemDetail)
             cartNavigation(
-                cartViewModel, onPlaceOrder = {
-                    navController.navigateToOrderConfirmed {
+                cartViewModel, onPlaceOrder = { total ->
+                    navController.navigateToOrderConfirmed(total) {
                         popUpTo(MenuRoute)
                     }
-                }
-            )
+                })
             itemDetailNavigation(cartViewModel)
-            orderConfirmedNavigation(cartViewModel, onBackToMenu = {
+            orderConfirmedNavigation(onBackToMenu = {
                 navController.navigateToMenu {
                     popUpTo(MenuRoute) {
                         inclusive = true
