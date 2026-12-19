@@ -3,6 +3,8 @@ package com.example.quickbite.ui.navigation
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.example.quickbite.ui.screens.orderPlaced.OrderPlacedScreen
@@ -31,3 +33,5 @@ fun NavGraphBuilder.orderConfirmedNavigation(cartViewModel: CartViewModel, onBac
 fun NavController.navigateToOrderConfirmed() {
     navigate(OrderConfirmedRoute)
 }
+
+fun NavDestination.isOrderPlaced(): Boolean = hasRoute<OrderConfirmedRoute>()

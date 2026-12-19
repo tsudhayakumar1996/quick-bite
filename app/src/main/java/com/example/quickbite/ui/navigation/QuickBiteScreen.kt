@@ -6,5 +6,6 @@ import com.example.quickbite.R
 enum class QuickBiteScreen(@param:StringRes val title: Int) {
     Menu(title = R.string.app_name),
     Cart(title = R.string.cart_title),
-    ItemDetails(title = R.string.item_details)
+    ItemDetails(title = R.string.item_details),
+    OrderPlaced(title = R.string.order_placed)
 }

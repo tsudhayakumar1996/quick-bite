@@ -19,6 +19,7 @@ import com.example.quickbite.ui.navigation.QuickBiteScreen
 import com.example.quickbite.ui.navigation.cartNavigation
 import com.example.quickbite.ui.navigation.isCart
 import com.example.quickbite.ui.navigation.isItemDetail
+import com.example.quickbite.ui.navigation.isOrderPlaced
 import com.example.quickbite.ui.navigation.itemDetailNavigation
 import com.example.quickbite.ui.navigation.menuNavigation
 import com.example.quickbite.ui.navigation.navigateToCartRoute
@@ -42,6 +43,7 @@ fun QuickBiteApp(
     val currentScreen = when {
         destination?.isCart() == true -> QuickBiteScreen.Cart
         destination?.isItemDetail() == true -> QuickBiteScreen.ItemDetails
+        destination?.isOrderPlaced() == true -> QuickBiteScreen.OrderPlaced
         else -> QuickBiteScreen.Menu
     }
     val showViewCart = currentScreen != QuickBiteScreen.Cart
@@ -69,11 +71,15 @@ fun QuickBiteApp(
         ) {
             menuNavigation(cartViewModel, onItemClick = navController::navigateToItemDetail)
             cartNavigation(
-                cartViewModel,
-                onPlaceOrder = navController::navigateToOrderConfirmed)
+                cartViewModel, onPlaceOrder = navController::navigateToOrderConfirmed
+            )
             itemDetailNavigation(cartViewModel)
             orderConfirmedNavigation(cartViewModel, onBackToMenu = {
-                navController.popBackStack(MenuRoute, inclusive = false)
+                navController.navigate(MenuRoute) {
+                    popUpTo(MenuRoute) {
+                        inclusive = true
+                    }
+                }
             })
         }
     }
