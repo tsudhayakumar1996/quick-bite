@@ -31,13 +31,13 @@ import com.example.quickbite.ui.viewModel.cart.CartViewModel
 
 @Composable
 fun QuickBiteApp(
-    cartViewModel: CartViewModel = viewModel()
+    cartViewModel: CartViewModel = viewModel(),
+    navController: NavHostController = rememberNavController()
 ) {
     // view model
     val uiState by cartViewModel.uiState.collectAsStateWithLifecycle()
 
     // val
-    val navController: NavHostController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val destination = backStackEntry?.destination
 

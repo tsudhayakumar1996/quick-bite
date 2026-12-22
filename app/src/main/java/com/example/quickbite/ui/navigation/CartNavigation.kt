@@ -24,8 +24,9 @@ fun NavGraphBuilder.cartNavigation(cartViewModel: CartViewModel, onPlaceOrder: (
             quantities = uiState.quantities,
             subtotal = uiState.subtotal,
             onPlaceOrder = {
+                val total = uiState.subtotal
                 cartViewModel.clearCart()
-                onPlaceOrder(uiState.subtotal)
+                onPlaceOrder(total)
             }
         )
     }
