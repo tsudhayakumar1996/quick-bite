@@ -63,7 +63,6 @@ class QuickBiteNavigationTest {
     @Test
     fun addItem_thenViewCart_opensCart() {
         val biryani = str(R.string.item_biryani_name)
-        Log.d("Quick bite test", "Looking for $biryani")
 
         // flow = Add button -> item stepper + button -> view cart button -> cart screen
 

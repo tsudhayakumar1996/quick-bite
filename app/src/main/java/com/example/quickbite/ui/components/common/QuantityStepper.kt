@@ -1,7 +1,10 @@
 package com.example.quickbite.ui.components.common
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.example.quickbite.R
 import com.example.quickbite.ui.components.button.SecondaryButton
 import com.example.quickbite.ui.components.button.StepperButton
@@ -17,7 +20,14 @@ fun QuantityStepper(
     onRemove: () -> Unit
 ) {
     if (quantity == 0) {
-        SecondaryButton(text = stringResource(R.string.add), onClick = onAdd)
+        val description = stringResource(R.string.add_item, itemName)
+        SecondaryButton(
+            text = stringResource(R.string.add),
+            onClick = onAdd,
+            modifier = Modifier.semantics {
+                contentDescription = description
+            }
+        )
     } else {
         HStack(spacing = Dimen.paddingMedium) {
             StepperButton(
