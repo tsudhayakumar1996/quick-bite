@@ -89,8 +89,8 @@ class QuickBiteNavigationTest {
         // order screen
         assertTrue(navController.currentDestination?.isOrderConfirmed() == true)
 
-        // total
-        onNodeWithText(str(R.string.price,
+        // you paid total
+        onNodeWithText(str(R.string.order_total,
             MenuDataSource.items.first { it.name == R.string.item_biryani_name }.price
         )).assertIsDisplayed()
 
