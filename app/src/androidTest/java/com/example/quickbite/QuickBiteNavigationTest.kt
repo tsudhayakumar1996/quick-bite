@@ -101,6 +101,6 @@ class QuickBiteNavigationTest {
         assertTrue(navController.currentDestination?.isMenu() == true)
 
         // cart empty
-        onNodeWithText(str(R.string.view_cart)).assertIsNotDisplayed()
+        onNodeWithText(str(R.string.view_cart)).assertDoesNotExist()
     }
 }
