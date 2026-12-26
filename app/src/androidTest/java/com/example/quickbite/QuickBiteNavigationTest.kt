@@ -91,8 +91,8 @@ class QuickBiteNavigationTest {
 
         // total
         onNodeWithText(str(R.string.price,
-            MenuDataSource.items.find { it.name == R.string.item_biryani_name }?.price ?: 0
-        ))
+            MenuDataSource.items.first { it.name == R.string.item_biryani_name }.price
+        )).assertIsDisplayed()
 
         // back to menu
         composeTestRule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
