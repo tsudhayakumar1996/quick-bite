@@ -59,7 +59,16 @@
     <string name="order_total">You paid ₹%1$d</string>
     <string name="order_failed">Couldn\'t place the order. Please try again.</string>
     <string name="retry">Retry</string>
+    <string name="orders">Orders</string>
+
+    <!-- profile -->
+    <string name="profile">Profile</string>
 
     <!-- navigation arrow -->
     <string name="back_button">Back</string>
+
+    <!-- tabs -->
+    <string name="tab_menu">Home</string>
+    <string name="tab_orders">Orders</string>
+    <string name="tab_profile">Profile</string>
 </resources>

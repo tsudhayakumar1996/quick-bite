@@ -1,5 +1,6 @@
 package com.example.quickbite.ui
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -15,18 +16,26 @@ import androidx.navigation.compose.rememberNavController
 import com.example.quickbite.ui.components.common.CartBottomBar
 import com.example.quickbite.ui.components.common.QuickBiteTopBar
 import com.example.quickbite.ui.navigation.MenuRoute
+import com.example.quickbite.ui.navigation.QuickBiteBottomNavBar
 import com.example.quickbite.ui.navigation.QuickBiteScreen
+import com.example.quickbite.ui.navigation.QuickBiteTab
 import com.example.quickbite.ui.navigation.cartNavigation
 import com.example.quickbite.ui.navigation.isCart
 import com.example.quickbite.ui.navigation.isItemDetail
+import com.example.quickbite.ui.navigation.isMenu
 import com.example.quickbite.ui.navigation.isOrderConfirmed
+import com.example.quickbite.ui.navigation.isOrders
 import com.example.quickbite.ui.navigation.itemDetailNavigation
 import com.example.quickbite.ui.navigation.menuNavigation
 import com.example.quickbite.ui.navigation.navigateToCartRoute
 import com.example.quickbite.ui.navigation.navigateToItemDetail
 import com.example.quickbite.ui.navigation.navigateToMenu
 import com.example.quickbite.ui.navigation.navigateToOrderConfirmed
+import com.example.quickbite.ui.navigation.navigateToOrders
+import com.example.quickbite.ui.navigation.navigateToProfile
 import com.example.quickbite.ui.navigation.orderConfirmedNavigation
+import com.example.quickbite.ui.navigation.ordersNavigation
+import com.example.quickbite.ui.navigation.profileNavigation
 import com.example.quickbite.ui.viewModel.cart.CartViewModel
 
 @Composable
@@ -47,6 +56,11 @@ fun QuickBiteApp(
         destination?.isOrderConfirmed() == true -> QuickBiteScreen.OrderPlaced
         else -> QuickBiteScreen.Menu
     }
+    val currentTab = when {
+        destination?.isOrders() == true -> QuickBiteTab.Orders
+        destination?.isMenu() == true -> QuickBiteTab.Menu
+        else -> QuickBiteTab.Profile
+    }
     val shorViewCartForScreens = listOf(QuickBiteScreen.Menu, QuickBiteScreen.ItemDetails)
     val showViewCart = shorViewCartForScreens.contains(currentScreen)
     val showBottomCartBar = uiState.itemCount > 0 && showViewCart
@@ -57,11 +71,23 @@ fun QuickBiteApp(
             canNavigateBack = navController.previousBackStackEntry != null,
             navigateUp = { navController.navigateUp() })
     }, bottomBar = {
-        if (showBottomCartBar) {
-            CartBottomBar(
-                itemCount = uiState.itemCount,
-                subtotal = uiState.subtotal,
-                onViewCartClicked = navController::navigateToCartRoute
+        Column {
+            if (showBottomCartBar) {
+                CartBottomBar(
+                    itemCount = uiState.itemCount,
+                    subtotal = uiState.subtotal,
+                    onViewCartClicked = navController::navigateToCartRoute
+                )
+            }
+            QuickBiteBottomNavBar(
+                currentTab = currentTab,
+                onTabSelected = { tab ->
+                    when (tab) {
+                        QuickBiteTab.Menu -> navController.navigateToMenu()
+                        QuickBiteTab.Orders -> navController.navigateToOrders()
+                        else -> navController.navigateToProfile()
+                    }
+                }
             )
         }
     }) { innerPadding ->
@@ -85,6 +111,8 @@ fun QuickBiteApp(
                     }
                 }
             })
+            ordersNavigation()
+            profileNavigation()
         }
     }
 }
