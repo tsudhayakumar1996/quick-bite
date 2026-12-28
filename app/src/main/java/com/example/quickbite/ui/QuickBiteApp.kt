@@ -22,6 +22,7 @@ import com.example.quickbite.ui.navigation.QuickBiteTab
 import com.example.quickbite.ui.navigation.cartNavigation
 import com.example.quickbite.ui.navigation.isCart
 import com.example.quickbite.ui.navigation.isItemDetail
+import com.example.quickbite.ui.navigation.isMenu
 import com.example.quickbite.ui.navigation.isOrderConfirmed
 import com.example.quickbite.ui.navigation.isOrders
 import com.example.quickbite.ui.navigation.isProfile
@@ -65,11 +66,15 @@ fun QuickBiteApp(
     val shorViewCartForScreens = listOf(QuickBiteScreen.Menu, QuickBiteScreen.ItemDetails)
     val showViewCart = shorViewCartForScreens.contains(currentScreen)
     val showBottomCartBar = uiState.itemCount > 0 && showViewCart
+    val isTopLevel = destination?.isMenu() == true ||
+            destination?.isOrders() == true ||
+            destination?.isProfile() == true
+    val canNavigateBack = !isTopLevel && navController.previousBackStackEntry != null
 
     Scaffold(modifier = Modifier.fillMaxSize(), topBar = {
         QuickBiteTopBar(
             currentScreen = currentScreen,
-            canNavigateBack = navController.previousBackStackEntry != null,
+            canNavigateBack = canNavigateBack,
             navigateUp = { navController.navigateUp() })
     }, bottomBar = {
         Column {
