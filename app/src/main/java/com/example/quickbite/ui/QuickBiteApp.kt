@@ -9,7 +9,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -32,6 +31,7 @@ import com.example.quickbite.ui.navigation.navigateToCartRoute
 import com.example.quickbite.ui.navigation.navigateToItemDetail
 import com.example.quickbite.ui.navigation.navigateToMenu
 import com.example.quickbite.ui.navigation.navigateToOrderConfirmed
+import com.example.quickbite.ui.navigation.navigateToTab
 import com.example.quickbite.ui.navigation.orderConfirmedNavigation
 import com.example.quickbite.ui.navigation.ordersNavigation
 import com.example.quickbite.ui.navigation.profileNavigation
@@ -66,17 +66,6 @@ fun QuickBiteApp(
     val showViewCart = shorViewCartForScreens.contains(currentScreen)
     val showBottomCartBar = uiState.itemCount > 0 && showViewCart
 
-    // cb
-    fun tabNavigationRecipe(route: QuickBiteScreen) {
-        navController.navigate(route) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
-    }
-
     Scaffold(modifier = Modifier.fillMaxSize(), topBar = {
         QuickBiteTopBar(
             currentScreen = currentScreen,
@@ -92,13 +81,8 @@ fun QuickBiteApp(
                 )
             }
             QuickBiteBottomNavBar(
-                currentTab = currentTab, onTabSelected = { tab ->
-                    when (tab) {
-                        QuickBiteTab.Menu -> tabNavigationRecipe(QuickBiteScreen.Menu)
-                        QuickBiteTab.Orders -> tabNavigationRecipe(QuickBiteScreen.Orders)
-                        QuickBiteTab.Profile -> tabNavigationRecipe(QuickBiteScreen.Profile)
-                    }
-                })
+                currentTab = currentTab, onTabSelected = navController::navigateToTab
+            )
         }
     }) { innerPadding ->
         NavHost(

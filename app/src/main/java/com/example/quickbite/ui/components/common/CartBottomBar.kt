@@ -1,6 +1,7 @@
 package com.example.quickbite.ui.components.common
 
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.BottomAppBar
@@ -21,6 +22,7 @@ fun CartBottomBar(
     itemCount: Int, subtotal: Int, onViewCartClicked: () -> Unit
 ) {
     BottomAppBar(
+        windowInsets = WindowInsets(0, 0, 0, 0),
         containerColor = MaterialTheme.colorScheme.primaryContainer
     ) {
         HStack(
